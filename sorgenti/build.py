@@ -58,9 +58,15 @@ for m in sorted(R):
         n, q = tagged(q); o, c = pick(q, 7000 + m * 100 + i); fix.append([o, c, n])
     rev.append(dict(m=m, lv=ls[0]['lv'], lvn=ls[0]['lvn'], mod=ls[0]['mod'], units=units,
         mcq=mcq, fix=fix, order=r['order'], speak=[o['speak'][1] for o in ls], task=r['task']))
+# parte visiva (schemi, icone, foto): visual.py + icone.json
+VX = load('visual').VX
+IC = json.load(open(os.path.join(HERE, 'icone.json'), encoding='utf-8'))['icons']
+for o in out:
+    if o['n'] in VX: o['vx'] = VX[o['n']]
 if errs: raise SystemExit(f'Errori negli esercizi: {errs}')
 data = ('{"lessons":[\n' + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in out) + '\n],\n"reviews":[\n'
-        + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in rev) + '\n]}\n')
+        + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in rev) + '\n],\n"icons":'
+        + json.dumps(IC, ensure_ascii=False, separators=(',', ':')) + '}\n')
 open(os.path.join(ROOT, 'course.json'), 'w', encoding='utf-8').write(data)
 p = os.path.join(ROOT, 'index.html'); h = open(p, encoding='utf-8').read()
 a = '<script type="application/json" id="course-data">\n'; i = h.index(a) + len(a); j = h.index('</script>', i)
