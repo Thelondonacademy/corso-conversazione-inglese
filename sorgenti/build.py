@@ -1,7 +1,8 @@
 """Ricostruisce course.json e i dati dentro index.html.
 Uso (dalla cartella principale):  python3 sorgenti/build.py
 Contenuti: base.json (titoli, frasi, errori, compiti, link), s1.py / s2.py / s3.py (parole, dialoghi,
-grammatica, esercizi, roleplay, domande), videos.py (video di ogni lezione)."""
+grammatica, esercizi, roleplay, domande), videos.py (video di ogni lezione),
+ripassi.py (ripasso di fine modulo, uno ogni 4 lezioni)."""
 import importlib.util, json, random, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 def load(name):
@@ -31,11 +32,38 @@ for x in BASE:
         gt=u['gt'], gr=u['gr'], gx=u['gx'], err=x['error'], pron=x['pron'], mcq=mcq, order=u['order'],
         ra=u['ra'], rb=u['rb'], speak=u['speak'], hw=x['hw'], bc=x['bc'], esl=x['esl'],
         vid=dict(id=v[0], t=v[1], c=v[2], d=v[3])))
+# ripassi di fine modulo
+R = load('ripassi').R
+def tagged(q):
+    m = re.match(r'\[(\d+)\]\s*(.*)$', q)
+    if not m: errs.append(('ripasso', q)); return 0, q
+    return int(m.group(1)), m.group(2)
+def pick(opts, seed):
+    o = [a.strip() for a in opts.split(' / ')]
+    ci = [k for k, a in enumerate(o) if a.startswith('*')]
+    if len(ci) != 1: errs.append(('ripasso', opts)); ci = [0]
+    o = [a.lstrip('*') for a in o]; good = o[ci[0]]
+    random.Random(seed).shuffle(o)
+    return o, o.index(good)
+rev = []
+for m in sorted(R):
+    r = R[m]; units = [n for n in range(4 * m - 3, 4 * m + 1)]
+    ls = [o for o in out if o['n'] in units]
+    mcq, fix = [], []
+    for i, q in enumerate(r['mcq']):
+        n, q = tagged(q); s_, opts = q.split(' :: ')
+        if '___' not in s_: errs.append(('ripasso', q))
+        o, c = pick(opts, 5000 + m * 100 + i); mcq.append([s_, o, c, n])
+    for i, q in enumerate(r['fix']):
+        n, q = tagged(q); o, c = pick(q, 7000 + m * 100 + i); fix.append([o, c, n])
+    rev.append(dict(m=m, lv=ls[0]['lv'], lvn=ls[0]['lvn'], mod=ls[0]['mod'], units=units,
+        mcq=mcq, fix=fix, order=r['order'], speak=[o['speak'][1] for o in ls], task=r['task']))
 if errs: raise SystemExit(f'Errori negli esercizi: {errs}')
-data = '[\n' + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in out) + '\n]\n'
+data = ('{"lessons":[\n' + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in out) + '\n],\n"reviews":[\n'
+        + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in rev) + '\n]}\n')
 open(os.path.join(ROOT, 'course.json'), 'w', encoding='utf-8').write(data)
 p = os.path.join(ROOT, 'index.html'); h = open(p, encoding='utf-8').read()
 a = '<script type="application/json" id="course-data">\n'; i = h.index(a) + len(a); j = h.index('</script>', i)
 h = h[:i] + data.replace('</', '<\\/') + h[j:]
 open(p, 'w', encoding='utf-8').write(h)
-print(len(out), 'lezioni aggiornate')
+print(len(out), 'lezioni e', len(rev), 'ripassi aggiornati')
