@@ -1,14 +1,16 @@
 """Parte visiva delle lezioni (prototipo: lezione 5).
 photo  = foto grande per "Per iniziare" (cartella img/)
-scene  = disegno della lezione con le etichette delle parole (funzione SCENES in index.html)
-preps  = preposizioni disegnate (gatto e scatola, funzione PREP in index.html)
+pics   = foto per ogni parola (cartella img/, 500x340). Foto: Unsplash (licenza libera) e materiali della scuola
+tabs   = due gruppi di schede foto nella pagina "Le parole": [titolo, [parole]]
 branch = schema a frecce della grammatica; table = tabella affermativa / negativa / domanda;
 formula = blocchi colorati (soggetto + verbo + ...)."""
 VX = {
  5: dict(
   photo=['img/u05-living-room.jpg', 'Un soggiorno luminoso con divano, tavolino e scala'],
-  scene='house',
-  preps=['in', 'on', 'under', 'next to', 'behind', 'in front of'],
+  tabs=[['La casa', ['house', 'flat', 'garden', 'bedroom', 'bathroom', 'kitchen', 'living room', 'sofa', 'bed', 'table', 'chair', 'shelf']],
+        ["Where's the cat?", ['in', 'on', 'under', 'next to', 'behind', 'in front of']]],
+  pics={w: 'img/u05-%s.jpg' % w.replace(' ', '-') for w in ['house', 'flat', 'garden', 'bedroom', 'bathroom', 'kitchen', 'sofa', 'bed', 'table', 'chair', 'shelf', 'in', 'on', 'under', 'next to', 'behind', 'in front of']} | {'living room': 'img/u05-living-room-2.jpg'},
+  credit='Foto: Unsplash',
   branch=dict(root='THERE', items=[
       dict(h="There is · There's", s='+ a / an + una cosa', it="c'è", x="There's a sofa in the living room."),
       dict(h='There are', s='+ due o più cose', it='ci sono', x='There are three chairs in the kitchen.')]),
