@@ -58,10 +58,19 @@ for m in sorted(R):
         n, q = tagged(q); o, c = pick(q, 7000 + m * 100 + i); fix.append([o, c, n])
     rev.append(dict(m=m, lv=ls[0]['lv'], lvn=ls[0]['lvn'], mod=ls[0]['mod'], units=units,
         mcq=mcq, fix=fix, order=r['order'], speak=[o['speak'][1] for o in ls], task=r['task']))
-# parte visiva (foto, disegni, schemi): visual.py
-VX = load('visual').VX
+# parte visiva: visual.py (foto) + grammatica.py (schemi di grammatica)
+VX = load('visual').VX; GR = load('grammatica').G
+FOTO = {int(k): v for k, v in load('foto').FOTO.items()}
 for o in out:
-    if o['n'] in VX: o['vx'] = VX[o['n']]
+    vx = dict(VX.get(o['n'], {}))
+    fo = FOTO.get(o['n'], {})
+    if fo.get('pics'): vx['pics'] = {**fo['pics'], **vx.get('pics', {})}
+    for k in ('photo', 'credit'):
+        if k in fo: vx.setdefault(k, fo[k])
+    for k, v in GR.get(o['n'], {}).items(): vx.setdefault(k, v)
+    for w in vx.get('pics', {}):
+        if w not in [a for a, b in o['vocab']]: errs.append((o['n'], 'foto senza parola', w))
+    if vx: o['vx'] = vx
 if errs: raise SystemExit(f'Errori negli esercizi: {errs}')
 data = ('{"lessons":[\n' + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in out) + '\n],\n"reviews":[\n'
         + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in rev) + '\n]}\n')
