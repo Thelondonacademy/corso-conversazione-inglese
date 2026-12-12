@@ -113,7 +113,7 @@ speak=["What's your favourite restaurant? What do you order there?","What food f
 
 U[21] = dict(
 warm=["What are you doing this weekend?","What are your plans for the summer?","Are you a planner or do you decide at the last minute?"],
-vocab="plan=piano, programma | next week=la settimana prossima | next year=l'anno prossimo | tonight=stasera | tomorrow=domani | the day after tomorrow=dopodomani | soon=presto | intend=avere intenzione | appointment=appuntamento (medico, lavoro) | meet up=vedersi | move house=traslocare | save money=risparmiare | learn to drive=imparare a guidare | get fit=rimettersi in forma | take up=iniziare (un hobby) | busy=impegnato",
+vocab="plan=piano, programma | next week=la settimana prossima | next year=l'anno prossimo | tonight=stasera | tomorrow=domani | the day after tomorrow=dopodomani | soon=presto | have plans=avere programmi | appointment=appuntamento (medico, lavoro) | meet up=vedersi | move house=traslocare | save money=risparmiare | learn to drive=imparare a guidare | get fit=rimettersi in forma | take up=iniziare (un hobby) | busy=impegnato",
 dlg=["Rosa: Are you doing anything this weekend?","Jack: Yes, I'm meeting my cousins on Saturday. We're having lunch in town.","Rosa: Nice! And what are your plans for next year?","Jack: I'm going to learn to drive. And I'm going to save money for a car.","Rosa: Good idea! I'm going to take up yoga. I want to get fit.","Jack: When are you starting?","Rosa: I'm starting next Monday. I booked the first class yesterday!"],
 tf=[("Jack is meeting his cousins on Saturday.",1),("Jack is going to buy a motorbike.",0),("Rosa is going to take up yoga.",1),("Rosa is starting yoga next month.",0)],
 gt="Be going to e Present Continuous per il futuro",

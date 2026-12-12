@@ -1,7 +1,7 @@
 U = {}
 U[1] = dict(
 warm=["Hello! What's your name?","How are you today?","Can you say the alphabet in English?"],
-vocab="hello=ciao | hi=ciao (informale) | good morning=buongiorno | good afternoon=buon pomeriggio | good evening=buonasera | goodbye=arrivederci | see you=ci vediamo | name=nome | first name=nome di battesimo | surname=cognome | spell=fare lo spelling | nice to meet you=piacere di conoscerti | thanks=grazie | fine=bene",
+vocab="hello=ciao | hi=ciao (informale) | good morning=buongiorno | good afternoon=buon pomeriggio | good evening=buonasera | goodbye=arrivederci | see you=ci vediamo | name=nome | first name=nome | surname=cognome | spell=fare lo spelling | nice to meet you=piacere di conoscerti | thanks=grazie | fine=bene",
 dlg=["Anna: Hi! I'm Anna. What's your name?","Luca: Hello, Anna. My name's Luca.","Anna: Nice to meet you, Luca.","Luca: Nice to meet you too. How are you?","Anna: I'm fine, thanks. And you?","Luca: I'm OK, thanks. What's your surname?","Anna: It's Moretti. M-O-R-E-T-T-I.","Luca: Thanks. See you next week, Anna!","Anna: Bye, Luca! Have a nice evening!"],
 tf=[("The man's name is Marco.",0),("Anna is not fine.",0),("Anna's surname is Moretti.",1),("They meet again tomorrow.",0)],
 gt="Il verbo be (I am, you are) e il soggetto",
@@ -75,7 +75,7 @@ vocab="get up=alzarsi | wake up=svegliarsi | have a shower=fare la doccia | get 
 dlg=["Interviewer: What's your daily routine, Giulia?","Giulia: Well, I usually get up at seven.","Interviewer: Do you have breakfast?","Giulia: Yes, I always have breakfast. Coffee and toast!","Interviewer: How do you go to work?","Giulia: I go by bus. I never drive in the city.","Interviewer: What do you do in the evening?","Giulia: I sometimes go to the gym. Then I cook dinner and go to bed at eleven."],
 tf=[("Giulia usually gets up at seven.",1),("She never has breakfast.",0),("She drives to work.",0),("She goes to bed at eleven.",1)],
 gt="Present Simple (I, you, we, they) e avverbi di frequenza",
-gr=["Il Present Simple serve per abitudini e routine: I work, we study, they live in Rome.","Negativo: don't + verbo → I don't drive. Domanda: Do you…? → Do you work? — Yes, I do.","Gli avverbi di frequenza vanno PRIMA del verbo: I always get up early. Ma DOPO be: I'm always tired.","never è già negativo: I never eat meat (non “I don't never”)."],
+gr=["Il Present Simple serve per abitudini e routine: I work, we study, they live in Rome.","Negativo: don't + verbo → I don't drive. Domanda: Do you…? → Do you work? — Yes, I do.","Gli avverbi di frequenza vanno PRIMA del verbo: I always get up early. Ma DOPO be: I'm always tired.","never è già negativo: I never eat meat (non “I don't never”).","Niente articolo in molte frasi della routine: I go to school, I go to bed, I have breakfast (non “the breakfast”)."],
 gx=["I get up at 7 every day.","We don't work on Sundays.","Do you have breakfast? — Yes, I do.","They usually go to bed late."],
 mcq=["I ___ up at 7 o'clock. :: *get / gets / getting","We ___ work on Sundays. :: *don't / doesn't / not","___ you have breakfast every day? :: *Do / Does / Are","I ___ late for work. :: *am never / never am / don't never","They ___ go to the gym. :: *often / are often / often are","I ___ TV in the evening. :: *watch / watches / am watch"],
 order=["I usually get up at seven.","Do you have breakfast?","We never watch TV.","I go to bed at eleven."],

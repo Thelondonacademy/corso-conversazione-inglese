@@ -11,6 +11,7 @@ BASE = json.load(open(os.path.join(HERE, 'base.json'), encoding='utf-8'))
 U = {}
 for f in ('s1', 's2', 's3'): U.update(load(f).U)
 V = load('videos').V
+EXM = load('extra'); EX = EXM.X
 LV = {'a1': 'Livello 1 · A1', 'a2': 'Livello 2 · A2', 'b1': 'Livello 3 · A2/B1'}
 out, errs = [], []
 for x in BASE:
@@ -30,8 +31,23 @@ for x in BASE:
     out.append(dict(n=n, lv=x['lv'], lvn=LV[x['lv']], mod=x['mod'], title=x['title'], sub=x['sub'], goal=x['goal'],
         warm=u['warm'], vocab=vocab, phrases=x['phrases'], dlg=dlg, tf=[[s, bool(b)] for s, b in u['tf']],
         gt=u['gt'], gr=u['gr'], gx=u['gx'], err=x['error'], pron=x['pron'], mcq=mcq, order=u['order'],
-        ra=u['ra'], rb=u['rb'], speak=u['speak'], hw=x['hw'], bc=x['bc'], esl=x['esl'],
+        ra=u['ra'], rb=u['rb'], speak=u['speak'], hw=x['hw'], bc=[[('Grammar: ' + t) if t[0].islower() and '/grammar/' in l else t, l] for t, l in x['bc']], esl=x['esl'],
         vid=dict(id=v[0], t=v[1], c=v[2], d=v[3])))
+    e = EX[n]; o = out[-1]
+    o['now'] = e['now']; o['sfida'] = e['sfida']; o['hww'] = e['hww']; o['hw'] = e['hw']
+    if e.get('rec'): o['rec'] = e['rec']
+    for k in ('now', 'sfida', 'hw'):
+        if not e.get(k): errs.append((n, 'manca', k))
+    if n > 1 and not e.get('rec'): errs.append((n, 'manca', 'rec'))
+# parole già viste in una lezione precedente (segnate come ripasso)
+first = {}
+for o in out:
+    rv = {}
+    for w, _ in o['vocab']:
+        k = w.lower()
+        if k in first: rv[w] = first[k]
+        else: first[k] = o['n']
+    if rv: o['rv'] = rv
 # ripassi di fine modulo
 R = load('ripassi').R
 def tagged(q):
@@ -58,6 +74,7 @@ for m in sorted(R):
         n, q = tagged(q); o, c = pick(q, 7000 + m * 100 + i); fix.append([o, c, n])
     rev.append(dict(m=m, lv=ls[0]['lv'], lvn=ls[0]['lvn'], mod=ls[0]['mod'], units=units,
         mcq=mcq, fix=fix, order=r['order'], speak=[o['speak'][1] for o in ls], task=r['task']))
+    if m in EXM.CHECK: rev[-1]['check'] = EXM.CHECK[m]
 # parte visiva: visual.py (foto) + grammatica.py (schemi di grammatica)
 VX = load('visual').VX; GR = load('grammatica').G
 FOTO = {int(k): v for k, v in load('foto').FOTO.items()}
@@ -72,7 +89,7 @@ for o in out:
         if w not in [a for a, b in o['vocab']]: errs.append((o['n'], 'foto senza parola', w))
     if vx: o['vx'] = vx
 if errs: raise SystemExit(f'Errori negli esercizi: {errs}')
-data = ('{"lessons":[\n' + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in out) + '\n],\n"reviews":[\n'
+data = ('{"help":' + json.dumps(EXM.HELP, ensure_ascii=False) + ',\n"lessons":[\n' + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in out) + '\n],\n"reviews":[\n'
         + ',\n'.join(json.dumps(o, ensure_ascii=False, separators=(',', ':')) for o in rev) + '\n]}\n')
 open(os.path.join(ROOT, 'course.json'), 'w', encoding='utf-8').write(data)
 p = os.path.join(ROOT, 'index.html'); h = open(p, encoding='utf-8').read()
